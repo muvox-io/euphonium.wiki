@@ -1,5 +1,7 @@
 The best way to try euphonium is to flash a prebuilt version. However, if you want to build it yourself, or help out with development, you will need a few dependencies to get this project to build.
 
+## Setup
+
 ## Setting up web UI bundler
 
 First, a required step is to setup all of the dependencies required to build the web UI.
@@ -61,3 +63,21 @@ For app only flash
 For spiffs only flash (berry scripts, webui, configuration)
 - `sh reflash_spiffs.sh {serialport`
 
+# Development improvements
+
+There are a few tricks to make the development faster
+
+## Preconfiguration of WIFI and DAC
+
+Every flash of the spiffs partition will reset the internal configuration. It's a bit of a pain when dealing with esp32, as you have to deal with reconfiguration of the system through the AP network with every flash. To avoid this, you can preconfigure the WiFi settings (any any other setting!) to be included in the flashed partition.
+
+To configure WiFi, create a file inside of `euphonium/scripts` folder, named `wifi.config.json`, containing following data
+
+```
+{
+    "ssid": "YOUR NETWORK SSID",
+    "password": " YOUR NETWORK PASSWORD"
+}
+```
+
+After rerunning the `reflash_spiffs` script WiFi is going to be preconfigured :)
