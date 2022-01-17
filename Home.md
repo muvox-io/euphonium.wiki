@@ -16,4 +16,4 @@ Feel free to try Euphonium by flashing a newest [release](https://github.com/fee
 `flash_all.sh {your serial port}` to install it.
 
 ## Building Euphonium yourself
-See here for development setup instructions
+[See here for development setup instructions](https://github.com/feelfreelinux/euphonium/wiki/Development-environment).
